@@ -801,28 +801,224 @@ class StackSecurityCookies(Scene):
         # 21. xor rcx, rsp
         # =========================================================
 
+        # self.play(
+        #     pointer.animate.next_to(
+        #         asm_texts[14], LEFT, buff=0.25,
+        #     )
+        # )
+
+        # decode_formula = VGroup(
+        #     Text(f"RCX = 0x{encoded_cookie:016X}", font="Consolas",
+        #          font_size=13, color="#D2A8FF"),
+        #     Text(f"RSP = 0x{rsp_after:016X}", font="Consolas",
+        #          font_size=13, color="#7EE787"),
+        #     Text("RCX = RCX XOR RSP", font="Consolas",
+        #          font_size=14, color=YELLOW),
+        #     Text(f"= {encoded_cookie:016X} XOR {rsp_after:016X}",
+        #          font="Consolas", font_size=14, color=YELLOW),
+        #     Text(f"= 0x{global_cookie:016X}", font="Consolas",
+        #          font_size=14, color=YELLOW),
+        # ).arrange(DOWN, buff=0.08)
+
+        # self.play(FadeIn(decode_formula))
+        # self.wait(1)
+
+        # decoded_rcx_value = Text(
+        #     f"0x{global_cookie:016X}",
+        #     font="Consolas",
+        #     font_size=14,
+        #     color=GREEN,
+        # ).move_to(rcx_value.get_center())
+
+        # self.play(ReplacementTransform(rcx_value, decoded_rcx_value))
+        # rcx_value = decoded_rcx_value
+
+        # self.wait(2)
+        # self.play(FadeOut(decode_formula))
+
+        # # =========================================================
+        # # 21. xor rcx, rsp
+        # # =========================================================
+
+        # self.play(
+        #     pointer.animate.next_to(
+        #         asm_texts[14], LEFT, buff=0.25,
+        #     )
+        # )
+
+        # # --- Dòng 4 tách riêng để biết chính xác vị trí giá trị ---
+        # line4_prefix = Text(
+        #     "= ", font="Consolas", font_size=14, color=YELLOW
+        # )
+        # line4_cookie = Text(
+        #     f"{encoded_cookie:016X}",
+        #     font="Consolas", font_size=14, color=YELLOW
+        # )
+        # line4_mid = Text(
+        #     " XOR ", font="Consolas", font_size=14, color=YELLOW
+        # )
+        # line4_rsp = Text(
+        #     f"{rsp_after:016X}",
+        #     font="Consolas", font_size=14, color=YELLOW
+        # )
+        # line4 = VGroup(line4_prefix, line4_cookie, line4_mid, line4_rsp)
+        # line4.arrange(RIGHT, buff=0.08)
+
+        # decode_formula = VGroup(
+        #     Text(f"RCX = 0x{encoded_cookie:016X}", font="Consolas",
+        #         font_size=13, color="#D2A8FF"),
+        #     Text(f"RSP = 0x{rsp_after:016X}", font="Consolas",
+        #         font_size=13, color="#7EE787"),
+        #     Text("RCX = RCX XOR RSP", font="Consolas",
+        #         font_size=14, color=YELLOW),
+        #     line4,  # <-- dòng 4 giờ là VGroup, truy cập được line4_cookie
+        #     Text(f"= 0x{global_cookie:016X}", font="Consolas",
+        #         font_size=14, color=YELLOW),
+        # ).arrange(DOWN, buff=0.08)
+
+        # self.play(FadeIn(decode_formula))
+        # self.wait(1)
+
+        # # ---------------------------------------------------------
+        # # HIỆU ỨNG: cookie từ STACK FRAME bay lên đúng vị trí
+        # #           của 00007F57514D3B5C (dòng 4, sau dấu "=")
+        # # ---------------------------------------------------------
+        # cookie_fly = security_cookie_value.copy()
+        # cookie_fly.set_color(YELLOW)
+        # self.add(cookie_fly)
+
+        # # Lấy tâm của đúng đoạn "00007F57514D3B5C" trong dòng 4
+        # target_pos = line4_cookie.get_center()
+
+        # self.play(
+        #     cookie_fly.animate.move_to(target_pos),
+        #     run_time=1.2,
+        #     rate_func=smooth,
+        # )
+
+        # # Nhấp nháy nhẹ để nhấn mạnh đã đến đúng chỗ
+        # self.play(
+        #     Indicate(line4_cookie, color=YELLOW, scale_factor=1.3),
+        #     FadeOut(cookie_fly),
+        #     run_time=0.6,
+        # )
+
+        # # ---------------------------------------------------------
+        # # Cập nhật RCX
+        # # ---------------------------------------------------------
+        # decoded_rcx_value = Text(
+        #     f"0x{global_cookie:016X}",
+        #     font="Consolas",
+        #     font_size=14,
+        #     color=GREEN,
+        # ).move_to(rcx_value.get_center())
+
+        # self.play(ReplacementTransform(rcx_value, decoded_rcx_value))
+        # rcx_value = decoded_rcx_value
+
+        # self.wait(2)
+        # self.play(FadeOut(decode_formula))
+
+        # =========================================================
+        # 21. xor rcx, rsp
+        # =========================================================
+
         self.play(
             pointer.animate.next_to(
                 asm_texts[14], LEFT, buff=0.25,
             )
         )
 
-        decode_formula = VGroup(
-            Text(f"RCX = 0x{encoded_cookie:016X}", font="Consolas",
-                 font_size=13, color="#D2A8FF"),
-            Text(f"RSP = 0x{rsp_after:016X}", font="Consolas",
-                 font_size=13, color="#7EE787"),
-            Text("RCX = RCX XOR RSP", font="Consolas",
-                 font_size=14, color=YELLOW),
-            Text(f"= {encoded_cookie:016X} XOR {rsp_after:016X}",
-                 font="Consolas", font_size=14, color=YELLOW),
-            Text(f"= 0x{global_cookie:016X}", font="Consolas",
-                 font_size=14, color=YELLOW),
-        ).arrange(DOWN, buff=0.08)
+        # --- Tạo các phần của dòng 4 (NHƯNG CHƯA ĐƯA VÀO SCENE) ---
+        line4_prefix = Text("= ", font="Consolas", font_size=14, color=YELLOW)
+        line4_cookie = Text(f"{encoded_cookie:016X}", font="Consolas", font_size=14, color=YELLOW)
+        line4_mid    = Text(" XOR ", font="Consolas", font_size=14, color=YELLOW)
+        line4_rsp    = Text(f"{rsp_after:016X}", font="Consolas", font_size=14, color=YELLOW)
 
-        self.play(FadeIn(decode_formula))
+        line4 = VGroup(line4_prefix, line4_cookie, line4_mid, line4_rsp)
+        line4.arrange(RIGHT, buff=0.08)
+
+        # --- Dòng 5 ---
+        line5 = Text(f"= 0x{global_cookie:016X}", font="Consolas", font_size=14, color=YELLOW)
+
+        # --- 3 dòng đầu ---
+        decode_formula_head = VGroup(
+            Text(f"RCX = 0x{encoded_cookie:016X}", font="Consolas", font_size=13, color="#D2A8FF"),
+            Text(f"RSP = 0x{rsp_after:016X}", font="Consolas", font_size=13, color="#7EE787"),
+            Text("RCX = RCX XOR RSP", font="Consolas", font_size=14, color=YELLOW),
+        )
+        decode_formula_head.arrange(DOWN, buff=0.08)
+
+        # --- Căn chỉnh vị trí ---
+        decode_formula_head.move_to(ORIGIN).shift(UP * 0.5)
+        line4.next_to(decode_formula_head, DOWN, buff=0.12)
+        line5.next_to(line4, DOWN, buff=0.08)
+
+        # --- Gom tất cả lại để dọn dẹp sau này ---
+        decode_formula = VGroup(decode_formula_head, line4, line5)
+
+        # =========================================================
+        # BẮT ĐẦU HIỆU ỨNG XUẤT HIỆN LẦN LƯỢT
+        # =========================================================
+
+        # --- BƯỚC 1: Hiện 3 dòng đầu ---
+        self.play(FadeIn(decode_formula_head))
+        self.wait(0.5)
+
+        # --- BƯỚC 2: Chỉ hiện dấu "= " ---
+        self.play(FadeIn(line4_prefix), run_time=0.4)
+        self.wait(0.3)
+
+        # --- BƯỚC 3: Cookie bay từ STACK FRAME lên ---
+        cookie_fly = security_cookie_value.copy()
+        cookie_fly.set_color(YELLOW)
+        cookie_fly.scale(14 / 10) # Chỉnh kích thước bằng với line4_cookie
+        self.add(cookie_fly)
+
+        target_pos = line4_cookie.get_center()
+
+        self.play(
+            cookie_fly.animate.move_to(target_pos),
+            run_time=1.2,
+            rate_func=smooth,
+        )
+
+        # Khi cookie đáp xuống -> Biến cookie_fly thành line4_cookie thật
+        self.remove(cookie_fly)
+        self.play(FadeIn(line4_cookie), run_time=0.4)
+        self.wait(0.3)
+
+        # --- BƯỚC 4: Hiện " XOR " ---
+        self.play(FadeIn(line4_mid), run_time=0.4)
+        self.wait(0.3)
+
+        # --- BƯỚC 5: RSP bay từ CPU REGISTERS xuống ---
+        rsp_fly = Text(
+            f"{rsp_after:016X}",
+            font="Consolas", font_size=14, color=YELLOW,
+        ).move_to(rsp_value.get_center())
+        self.add(rsp_fly)
+
+        target_rsp_pos = line4_rsp.get_center()
+
+        self.play(
+            rsp_fly.animate.move_to(target_rsp_pos),
+            run_time=1.2,
+            rate_func=smooth,
+        )
+
+        # Khi RSP đáp xuống -> Biến rsp_fly thành line4_rsp thật
+        self.remove(rsp_fly)
+        self.play(FadeIn(line4_rsp), run_time=0.4)
+        self.wait(0.5)
+
+        # --- BƯỚC 6: Hiện dòng 5 (kết quả) ---
+        self.play(FadeIn(line5), run_time=0.6)
         self.wait(1)
 
+        # ---------------------------------------------------------
+        # Cập nhật RCX
+        # ---------------------------------------------------------
         decoded_rcx_value = Text(
             f"0x{global_cookie:016X}",
             font="Consolas",
